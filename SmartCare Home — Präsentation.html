@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<!-- saved from url=(0051)file:///Users/emad/SmartCareHome_Praesentation.html -->
+<html lang="de"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartCare Home — Präsentation</title>
+<style>
+  :root {
+    --primary: #1a3a5c;
+    --accent: #2e86c1;
+    --light-accent: #5dade2;
+    --highlight: #f39c12;
+    --green: #27ae60;
+    --red: #e74c3c;
+    --bg: #f0f4f8;
+    --white: #ffffff;
+    --text: #2c3e50;
+    --muted: #7f8c8d;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #1a1a2e;
+    color: var(--text);
+    overflow: hidden;
+    height: 100vh;
+  }
+
+  .presentation {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+
+  .slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0; left: 0;
+    padding: 50px 70px;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .slide.active { display: flex; flex-direction: column; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Layouts ── */
+  .slide-title {
+    background: linear-gradient(135deg, #0d2137 0%, #1a3a5c 50%, #1e5f8a 100%);
+    color: var(--white);
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .slide-default {
+    background: var(--bg);
+  }
+
+  .slide-dark {
+    background: linear-gradient(135deg, #1a3a5c, #0d2137);
+    color: var(--white);
+  }
+
+  .slide-accent {
+    background: linear-gradient(135deg, #1e5f8a, #2e86c1);
+    color: var(--white);
+  }
+
+  /* ── Title Slide ── */
+  .title-logo {
+    font-size: 90px;
+    margin-bottom: 20px;
+  }
+
+  .title-brand {
+    font-size: 52px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .title-brand span { color: var(--light-accent); }
+
+  .title-tagline {
+    font-size: 22px;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+  }
+
+  .title-pills {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 48px;
+  }
+
+  .pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 30px;
+    padding: 8px 22px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.9);
+    backdrop-filter: blur(4px);
+  }
+
+  .title-meta {
+    font-size: 15px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* ── Headings ── */
+  .slide-heading {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 8px;
+    border-left: 5px solid var(--accent);
+    padding-left: 16px;
+  }
+
+  .slide-dark .slide-heading,
+  .slide-accent .slide-heading {
+    color: var(--white);
+    border-color: var(--light-accent);
+  }
+
+  .slide-sub {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 30px;
+    padding-left: 21px;
+  }
+
+  .slide-dark .slide-sub,
+  .slide-accent .slide-sub { color: rgba(255,255,255,0.65); }
+
+  /* ── Cards grid ── */
+  .cards {
+    display: grid;
+    gap: 16px;
+    flex: 1;
+  }
+
+  .cards-2 { grid-template-columns: repeat(2, 1fr); }
+  .cards-3 { grid-template-columns: repeat(3, 1fr); }
+  .cards-4 { grid-template-columns: repeat(4, 1fr); }
+
+  .card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 22px 20px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+    border-top: 4px solid var(--accent);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .card-dark {
+    background: rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 22px 20px;
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .card-icon { font-size: 32px; }
+  .card-title { font-size: 16px; font-weight: 700; color: var(--primary); }
+  .card-dark .card-title { color: var(--white); }
+  .card-body { font-size: 13px; color: var(--muted); line-height: 1.55; }
+  .card-dark .card-body { color: rgba(255,255,255,0.75); }
+
+  /* ── Scenario rows ── */
+  .scenarios { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+
+  .scenario-row {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 14px 20px;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 14px;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .scenario-icon { font-size: 24px; text-align: center; }
+  .scenario-text { font-size: 13.5px; color: var(--text); line-height: 1.5; }
+  .scenario-text strong { color: var(--primary); font-size: 14px; }
+
+  /* ── Table ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    flex: 1;
+  }
+
+  thead tr { background: var(--primary); color: var(--white); }
+  thead th { padding: 12px 16px; text-align: left; font-weight: 600; }
+  tbody tr:nth-child(even) { background: rgba(46,134,193,0.06); }
+  tbody tr:nth-child(odd) { background: var(--white); }
+  tbody td { padding: 11px 16px; color: var(--text); border-bottom: 1px solid #e8edf2; }
+  .td-bold { font-weight: 700; color: var(--primary); }
+  .td-green { color: var(--green); font-weight: 700; }
+  .td-accent { color: var(--accent); font-weight: 600; }
+
+  /* dark table */
+  .table-dark thead tr { background: rgba(255,255,255,0.2); }
+  .table-dark thead th { color: var(--white); }
+  .table-dark tbody tr:nth-child(even) { background: rgba(255,255,255,0.07); }
+  .table-dark tbody tr:nth-child(odd) { background: rgba(255,255,255,0.03); }
+  .table-dark tbody td { color: rgba(255,255,255,0.85); border-color: rgba(255,255,255,0.1); }
+  .table-dark .td-bold { color: var(--light-accent); }
+
+  /* ── Timeline ── */
+  .timeline { display: flex; flex-direction: column; gap: 14px; flex: 1; }
+
+  .tl-item {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .tl-label {
+    background: var(--accent);
+    color: var(--white);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .tl-content {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.55;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+
+  /* ── Stats ── */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+  .stat {
+    text-align: center;
+    background: rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 28px 20px;
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+
+  .stat-num { font-size: 46px; font-weight: 900; color: var(--light-accent); line-height: 1; }
+  .stat-label { font-size: 14px; color: rgba(255,255,255,0.75); margin-top: 8px; }
+  .stat-sub { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
+  /* ── Risk table ── */
+  .risk-table { display: flex; flex-direction: column; gap: 12px; flex: 1; }
+
+  .risk-row {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 14px 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .risk-item { font-size: 13px; line-height: 1.5; }
+  .risk-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+  .risk-label.red { color: var(--red); }
+  .risk-label.green { color: var(--green); }
+
+  /* ── Next steps ── */
+  .steps { display: flex; flex-direction: column; gap: 14px; flex: 1; }
+
+  .step-item {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 16px 22px;
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border-left: 4px solid var(--accent);
+  }
+
+  .step-num {
+    width: 40px; height: 40px;
+    background: var(--primary);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 800;
+  }
+
+  .step-text { font-size: 14px; color: var(--text); line-height: 1.5; }
+  .step-text strong { color: var(--primary); }
+
+  /* ── CTA slide ── */
+  .cta-box {
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 36px 40px;
+    border: 1px solid rgba(255,255,255,0.2);
+    text-align: center;
+    max-width: 700px;
+    margin: auto;
+  }
+
+  .cta-icon { font-size: 60px; margin-bottom: 16px; }
+  .cta-title { font-size: 34px; font-weight: 800; color: var(--white); margin-bottom: 14px; }
+  .cta-sub { font-size: 17px; color: rgba(255,255,255,0.8); line-height: 1.6; margin-bottom: 28px; }
+
+  .cta-items { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+
+  .cta-item {
+    background: rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 14px 22px;
+    font-size: 14px;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.25);
+    display: flex; gap: 10px; align-items: center;
+  }
+
+  .cta-item span:first-child { font-size: 22px; }
+
+  /* ── Navigation ── */
+  .nav {
+    position: fixed;
+    bottom: 28px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 16px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(12px);
+    border-radius: 40px;
+    padding: 10px 24px;
+    border: 1px solid rgba(255,255,255,0.1);
+    z-index: 100;
+  }
+
+  .nav button {
+    background: none; border: none; cursor: pointer;
+    color: rgba(255,255,255,0.8); font-size: 20px;
+    padding: 4px 10px; border-radius: 8px;
+    transition: all 0.2s;
+  }
+
+  .nav button:hover { background: rgba(255,255,255,0.15); color: var(--white); }
+  .nav button:disabled { opacity: 0.3; cursor: default; }
+
+  .nav-counter {
+    font-size: 13px; color: rgba(255,255,255,0.6);
+    min-width: 64px; text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ── Progress bar ── */
+  .progress-bar {
+    position: fixed; top: 0; left: 0; right: 0; height: 4px;
+    background: rgba(255,255,255,0.1); z-index: 100;
+  }
+
+  .progress-fill {
+    height: 100%; background: var(--light-accent);
+    transition: width 0.3s ease;
+  }
+
+  /* ── Slide number badge ── */
+  .slide-badge {
+    position: absolute; top: 20px; right: 28px;
+    font-size: 12px; color: var(--muted);
+  }
+
+  .slide-dark .slide-badge,
+  .slide-accent .slide-badge,
+  .slide-title .slide-badge { color: rgba(255,255,255,0.35); }
+
+  /* ── Funding pills ── */
+  .funding-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; flex: 1; }
+
+  .funding-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    border-left: 5px solid var(--green);
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+
+  .funding-icon { font-size: 28px; }
+  .funding-title { font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+  .funding-desc { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+  /* responsive */
+  @media (max-width: 900px) {
+    .slide { padding: 30px 24px; }
+    .cards-3, .cards-4 { grid-template-columns: repeat(2, 1fr); }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar"><div class="progress-fill" id="progress" style="width: 5.88235%;"></div></div>
+
+<div class="presentation" id="presentation">
+
+  <!-- ── SLIDE 1: TITLE ── -->
+  <div class="slide slide-title active">
+    <div class="title-logo">🏠</div>
+    <div class="title-brand">Smart<span>Care</span> Home</div>
+    <div class="title-tagline">Altersgerechte Smart-Home-Lösungen — Made in Hamburg</div>
+    <div class="title-pills">
+      <span class="pill">🔒 Sicherheit</span>
+      <span class="pill">🤝 Selbstständigkeit</span>
+      <span class="pill">❤️ Lebensqualität</span>
+      <span class="pill">🇩🇪 Lokal gefertigt</span>
+      <span class="pill">📱 Einfach bedienbar</span>
+    </div>
+    <div class="title-meta">Startup-Konzept · Hamburg · 2024</div>
+  </div>
+
+  <!-- ── SLIDE 2: PROBLEM ── -->
+  <div class="slide slide-dark">
+    <span class="slide-badge">2 / 17</span>
+    <div class="slide-heading">Das Problem</div>
+    <div class="slide-sub">Warum handeln wir jetzt?</div>
+    <div class="stats" style="margin-bottom: 28px;">
+      <div class="stat">
+        <div class="stat-num">18M</div>
+        <div class="stat-label">Menschen über 65 in Deutschland</div>
+        <div class="stat-sub">wachsende Gruppe</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">300K+</div>
+        <div class="stat-label">Senioren in Hamburg</div>
+        <div class="stat-sub">direkte Zielgruppe</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">80%</div>
+        <div class="stat-label">möchten zuhause bleiben</div>
+        <div class="stat-sub">„Aging in Place"</div>
+      </div>
+    </div>
+    <div class="cards cards-3" style="margin-top: 0;">
+      <div class="card-dark">
+        <div class="card-icon">😕</div>
+        <div class="card-title">Zu komplex</div>
+        <div class="card-body">Aktuelle Smart-Home-Produkte überfordern Senioren — niemand richtet sie ein.</div>
+      </div>
+      <div class="card-dark">
+        <div class="card-icon">⚠️</div>
+        <div class="card-title">Echte Risiken</div>
+        <div class="card-body">Herd vergessen, Sturz nachts, Wasser läuft über — täglich passieren diese Unfälle.</div>
+      </div>
+      <div class="card-dark">
+        <div class="card-icon">🕳️</div>
+        <div class="card-title">Marktlücke</div>
+        <div class="card-body">Kein Anbieter kombiniert lokale Fertigung, Installation &amp; persönlichen Service.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 3: VISION ── -->
+  <div class="slide slide-accent">
+    <span class="slide-badge">3 / 17</span>
+    <div class="slide-heading">Unsere Vision</div>
+    <div class="slide-sub">Was SmartCare Home leisten wird</div>
+    <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 20px; max-width: 800px; margin: auto; width: 100%;">
+      <div class="card-dark" style="flex-direction: row; align-items: center; gap: 20px; padding: 24px 28px;">
+        <span style="font-size: 40px;">🎯</span>
+        <div>
+          <div class="card-title" style="font-size: 18px; margin-bottom: 6px;">Mission</div>
+          <div class="card-body" style="font-size: 15px;">Senioren ermöglichen, länger selbstständig und sicher in den eigenen vier Wänden zu leben — durch einfache, diskrete und zuverlässige Technologie.</div>
+        </div>
+      </div>
+      <div class="card-dark" style="flex-direction: row; align-items: center; gap: 20px; padding: 24px 28px;">
+        <span style="font-size: 40px;">🔑</span>
+        <div>
+          <div class="card-title" style="font-size: 18px; margin-bottom: 6px;">Unser Versprechen</div>
+          <div class="card-body" style="font-size: 15px;">Wir kommen vorbei, installieren alles, erklären es — und sind im Notfall erreichbar. Kein Basteln, kein App-Chaos, keine Überforderung.</div>
+        </div>
+      </div>
+      <div class="card-dark" style="flex-direction: row; align-items: center; gap: 20px; padding: 24px 28px;">
+        <span style="font-size: 40px;">🏭</span>
+        <div>
+          <div class="card-title" style="font-size: 18px; margin-bottom: 6px;">Made in Hamburg</div>
+          <div class="card-body" style="font-size: 15px;">Eigene Entwicklung, lokale Fertigung, CE-zertifiziert — nicht Billig-Import, sondern Qualität die man vertraut.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 4: SZENARIEN ÜBERSICHT ── -->
+  <div class="slide slide-default">
+    <span class="slide-badge">4 / 17</span>
+    <div class="slide-heading">Was lässt sich smart machen?</div>
+    <div class="slide-sub">8 Lebensbereiche — vollständig abgedeckt</div>
+    <div class="cards cards-4" style="flex: 1;">
+      <div class="card" style="border-color: #e74c3c;">
+        <div class="card-icon">🔥</div>
+        <div class="card-title">Küche &amp; Kochen</div>
+        <div class="card-body">Herd, Backofen, Wasserkocher — Abschalt­automatik &amp; Sensoren</div>
+      </div>
+      <div class="card" style="border-color: #3498db;">
+        <div class="card-icon">🚰</div>
+        <div class="card-title">Wasser &amp; Überflutung</div>
+        <div class="card-body">Leckagesensoren, Hahn-Zeitschalter, Wannenalarm</div>
+      </div>
+      <div class="card" style="border-color: #f1c40f;">
+        <div class="card-icon">💡</div>
+        <div class="card-title">Beleuchtung</div>
+        <div class="card-body">Nachtlicht, Tageslichtsimulation, Auto-Abschaltung</div>
+      </div>
+      <div class="card" style="border-color: #9b59b6;">
+        <div class="card-icon">🚪</div>
+        <div class="card-title">Sicherheit &amp; Zugang</div>
+        <div class="card-body">Tür­sensoren, Video­klingel, Fenster-Regen-Alarm</div>
+      </div>
+      <div class="card" style="border-color: #e74c3c;">
+        <div class="card-icon">🆘</div>
+        <div class="card-title">Notfall &amp; Gesundheit</div>
+        <div class="card-body">Sturzerkennung, stille Überwachung, Notfallknopf</div>
+      </div>
+      <div class="card" style="border-color: #27ae60;">
+        <div class="card-icon">🌡️</div>
+        <div class="card-title">Klima &amp; Energie</div>
+        <div class="card-body">Thermostat, CO₂-Melder, Gasmelder, Schimmelschutz</div>
+      </div>
+      <div class="card" style="border-color: #f39c12;">
+        <div class="card-icon">💊</div>
+        <div class="card-title">Medikamente</div>
+        <div class="card-body">Automatischer Dispenser mit Timer, Erinnerungs­funktion</div>
+      </div>
+      <div class="card" style="border-color: #2e86c1;">
+        <div class="card-icon">📱</div>
+        <div class="card-title">Kommunikation</div>
+        <div class="card-body">Simplifi­ziertes Tablet, Sprach­steuerung, Angehörigen-App</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 5: SZENARIEN DETAIL 1 ── -->
+  <div class="slide slide-default">
+    <span class="slide-badge">5 / 17</span>
+    <div class="slide-heading">Küche, Wasser &amp; Beleuchtung</div>
+    <div class="slide-sub">Die häufigsten Alltagsrisiken — technisch gelöst</div>
+    <div class="scenarios">
+      <div class="scenario-row">
+        <div class="scenario-icon">🔥</div>
+        <div class="scenario-text"><strong>Herd &amp; Backofen</strong> — Temperatursensor + Zeitschalter erkennt Betrieb ohne Bewegung und schaltet ab. Nachrüst-Adapter für ältere E-Herde.</div>
+      </div>
+      <div class="scenario-row">
+        <div class="scenario-icon">☕</div>
+        <div class="scenario-text"><strong>Wasserkocher &amp; Kaffeemaschine</strong> — Zwischenstecker mit Zeitsteuerung + Bewegungsmelder. Schaltet ab wenn niemand in der Küche ist.</div>
+      </div>
+      <div class="scenario-row">
+        <div class="scenario-icon">🚰</div>
+        <div class="scenario-text"><strong>Wasserhahn vergessen</strong> — Durchflusssensor + Magnetventil schließt automatisch nach einstellbarer Zeit. Schützt auch Nachbarn vor Wasserschäden.</div>
+      </div>
+      <div class="scenario-row">
+        <div class="scenario-icon">🏠</div>
+        <div class="scenario-text"><strong>Waschmaschine / Badewanne</strong> — Leckagesensor am Boden schließt Zulauf bei Wasseraustritt sofort. Wasserstandssensor in der Wanne alarmiert vor dem Überlaufen.</div>
+      </div>
+      <div class="scenario-row">
+        <div class="scenario-icon">🌙</div>
+        <div class="scenario-text"><strong>Automatisches Nachtlicht</strong> — Bewegungsmelder-gesteuerte Niedrigbeleuchtung auf dem Weg zur Toilette. Einer der häufigsten Sturzrisiken: nachts aufstehen im Dunkeln.</div>
+      </div>
+      <div class="scenario-row">
+        <div class="scenario-icon">☀️</div>
+        <div class="scenario-text"><strong>Tageslichtsimulation</strong> — Helles Licht morgens für gesunden Schlaf-Wach-Rhythmus. Besonders wichtig bei Demenz.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 6: SZENARIEN DETAIL 2 ── -->
+  <div class="slide slide-default">
+    <span class="slide-badge">6 / 17</span>
+    <div class="slide-heading">Sicherheit, Notfall &amp; Klima</div>
+    <div class="slide-sub">Lebensrettende und gesundheitssichernde Technologie</div>
+    <div class="scenarios">
+      <div class="scenario-row">
+        <div class="scenario-icon">🚪</div>
+        <div class="scenario-text"><strong>Haustür-Sensor</strong> — Erkennt wenn Tür offen/vergessen. Automatischer Schluss optional. Kritisch bei Demenz: verhindert unbemerkte Ausflüge nachts.</div>
+      </div>
+      <div class="scenario-row">
+        <div class="scenario-icon">📹</div>
+        <div class="scenario-text"><strong>Video-Türklingel</strong> — Klingel sendet Bild aufs Tablet oder Handy. Senioren müssen nicht mehr aufstehen oder die Tür öffnen.</div>
+      </div>
+      <div class="scenario-row">
+        <div class="scenario-icon">🆘</div>
+        <div class="scenario-text"><strong>Sturzerkennung</strong> — Bewegungssensor + KI erkennt Sturzereignisse und benachrichtigt automatisch Angehörige oder Notrufdienst. Auch als Armband-Lösung.</div>
+      </div>
+      <div class="scenario-row">
+        <div class="scenario-icon">👁️</div>
+        <div class="scenario-text"><strong>Stille Überwachung</strong> — Wenn bis 10 Uhr keine Bewegung erkannt wird, wird ein Angehöriger informiert. Kein Eingriff in die Privatsphäre — nur eine Sicherheitsfunktion.</div>
+      </div>
+      <div class="scenario-row">
+        <div class="scenario-icon">💊</div>
+        <div class="scenario-text"><strong>Medikamenten-Dispenser</strong> — Öffnet zur richtigen Zeit das richtige Fach und gibt einen Ton aus. Sehr viele Senioren nehmen täglich mehrere Medikamente.</div>
+      </div>
+      <div class="scenario-row">
+        <div class="scenario-icon">🌬️</div>
+        <div class="scenario-text"><strong>Gas- &amp; CO₂-Melder</strong> — Erkennt Gasleckagen und schaltet Gaszufuhr ab. CO₂-Sensor alarmiert wenn gelüftet werden muss. Schimmelprävention durch Luftfeuchte-Monitoring.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 7: PRODUKTE ── -->
+  <div class="slide slide-default">
+    <span class="slide-badge">7 / 17</span>
+    <div class="slide-heading">Produktlinie</div>
+    <div class="slide-sub">6 modular kombinierbare Sicherheitsmodule — made in Hamburg</div>
+    <div class="cards cards-3" style="flex: 1;">
+      <div class="card" style="border-color: #e74c3c;">
+        <div class="card-icon">🔥</div>
+        <div class="card-title">Modul Küchensicherheit</div>
+        <div class="card-body">Herd-Abschaltautomatik, Backofenüberwachung, Wasserkocher-Timer. Nachrüstbar ohne Umbau.</div>
+        <div style="margin-top: auto; font-size: 13px; font-weight: 700; color: #e74c3c;">ab 249 €</div>
+      </div>
+      <div class="card" style="border-color: #3498db;">
+        <div class="card-icon">🚰</div>
+        <div class="card-title">Modul Wasser &amp; Überflutung</div>
+        <div class="card-body">Leckagesensoren, Hahn-Zeitschalter mit Magnetventil, Wannenalarm.</div>
+        <div style="margin-top: auto; font-size: 13px; font-weight: 700; color: #3498db;">ab 199 €</div>
+      </div>
+      <div class="card" style="border-color: #e74c3c;">
+        <div class="card-icon">🆘</div>
+        <div class="card-title">Modul Sturz &amp; Notfall</div>
+        <div class="card-body">KI-Sturzerkennung, stille Aktivitätsüberwachung, Notfallknopf (Wand &amp; Armband).</div>
+        <div style="margin-top: auto; font-size: 13px; font-weight: 700; color: #e74c3c;">ab 299 €</div>
+      </div>
+      <div class="card" style="border-color: #f1c40f;">
+        <div class="card-icon">🌙</div>
+        <div class="card-title">Modul Nacht &amp; Orientierung</div>
+        <div class="card-body">Automatisches Nachtlicht, Tageslichtsimulation, Bewegungsgesteuerte Beleuchtung.</div>
+        <div style="margin-top: auto; font-size: 13px; font-weight: 700; color: #e6a817;">ab 149 €</div>
+      </div>
+      <div class="card" style="border-color: #27ae60;">
+        <div class="card-icon">🌬️</div>
+        <div class="card-title">Modul Frische Luft</div>
+        <div class="card-body">CO₂-Sensor, Luftfeuchte, Gasmelder mit automatischer Absperrung.</div>
+        <div style="margin-top: auto; font-size: 13px; font-weight: 700; color: #27ae60;">ab 179 €</div>
+      </div>
+      <div class="card" style="border-color: #9b59b6;">
+        <div class="card-icon">💊</div>
+        <div class="card-title">Modul Medikamente</div>
+        <div class="card-body">Automatischer Dispenser mit Timer, akustischer Erinnerung und Fachöffnung.</div>
+        <div style="margin-top: auto; font-size: 13px; font-weight: 700; color: #9b59b6;">ab 199 €</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 8: GESCHÄFTSMODELL ── -->
+  <div class="slide slide-dark">
+    <span class="slide-badge">8 / 17</span>
+    <div class="slide-heading">Geschäftsmodell</div>
+    <div class="slide-sub">Hardware-Kauf + Installation + monatliches Abo</div>
+    <div class="cards cards-3" style="margin-bottom: 24px;">
+      <div class="card-dark" style="align-items: center; text-align: center;">
+        <div style="font-size: 42px;">📦</div>
+        <div class="card-title" style="font-size: 17px;">Hardware-Paket</div>
+        <div style="font-size: 36px; font-weight: 900; color: var(--light-accent); margin: 8px 0;">~1.500 €</div>
+        <div class="card-body">Einmalig. Module nach Bedarf, CE-zertifiziert, inklusive professioneller Installation &amp; Einweisung.</div>
+      </div>
+      <div class="card-dark" style="align-items: center; text-align: center; border: 2px solid var(--highlight);">
+        <div style="font-size: 42px;">🔄</div>
+        <div class="card-title" style="font-size: 17px;">Abo-Modell</div>
+        <div style="font-size: 36px; font-weight: 900; color: var(--highlight); margin: 8px 0;">25 €/Mo</div>
+        <div class="card-body">Fernüberwachung, Software-Updates, Wartungs-Service, 24/7 technische Hotline.</div>
+      </div>
+      <div class="card-dark" style="align-items: center; text-align: center;">
+        <div style="font-size: 42px;">🤝</div>
+        <div class="card-title" style="font-size: 17px;">B2B-Partnerschaften</div>
+        <div style="font-size: 36px; font-weight: 900; color: var(--green); margin: 8px 0;">Skale</div>
+        <div class="card-body">Pflegedienste, Sozialstationen, Wohnungs­baugesell­schaften — 1 Vertrag = Dutzende Haushalte.</div>
+      </div>
+    </div>
+    <div class="card-dark" style="flex-direction: row; gap: 20px; align-items: center; padding: 20px 28px;">
+      <span style="font-size: 32px;">💡</span>
+      <div>
+        <div class="card-title" style="font-size: 16px; margin-bottom: 4px;">Der Kernvorteil</div>
+        <div class="card-body" style="font-size: 14px;">Das Abo schafft planbare, wiederkehrende Einnahmen und eine langfristige Kundenbindung. Pflegekassen können über §40 SGB XI bis zu 40 €/Monat für technische Pflegehilfsmittel bezuschussen.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 9: ZIELGRUPPEN ── -->
+  <div class="slide slide-default">
+    <span class="slide-badge">9 / 17</span>
+    <div class="slide-heading">Zielgruppen</div>
+    <div class="slide-sub">Wer kauft, wer nutzt, wer empfiehlt?</div>
+    <div class="cards cards-3" style="flex: 1;">
+      <div class="card" style="border-color: var(--highlight);">
+        <div class="card-icon">👨‍👩‍👧</div>
+        <div class="card-title">Primär: Angehörige</div>
+        <div class="card-body">Kinder (45–65 J.) die sich um ihre Eltern sorgen. Sie sind Entscheider und haben Kaufkraft. Marketing muss <strong>sie</strong> ansprechen, nicht die Senioren selbst.</div>
+        <div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px;">
+          <span style="background: #fef9e7; border: 1px solid #f39c12; border-radius: 20px; padding: 3px 10px; font-size: 11px; color: #e67e22;">Berufstätig</span>
+          <span style="background: #fef9e7; border: 1px solid #f39c12; border-radius: 20px; padding: 3px 10px; font-size: 11px; color: #e67e22;">Digital affin</span>
+          <span style="background: #fef9e7; border: 1px solid #f39c12; border-radius: 20px; padding: 3px 10px; font-size: 11px; color: #e67e22;">Kaufkräftig</span>
+        </div>
+      </div>
+      <div class="card" style="border-color: var(--accent);">
+        <div class="card-icon">👴</div>
+        <div class="card-title">Sekundär: Senioren</div>
+        <div class="card-body">Aktive, technikaffine Senioren (65–80 J.) die ihre Eigenständigkeit schätzen und selbst entscheiden wollen.</div>
+        <div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px;">
+          <span style="background: #eaf4fb; border: 1px solid #2e86c1; border-radius: 20px; padding: 3px 10px; font-size: 11px; color: #1a5276;">Eigenständig</span>
+          <span style="background: #eaf4fb; border: 1px solid #2e86c1; border-radius: 20px; padding: 3px 10px; font-size: 11px; color: #1a5276;">Sicherheitsbewusst</span>
+        </div>
+      </div>
+      <div class="card" style="border-color: var(--green);">
+        <div class="card-icon">🏢</div>
+        <div class="card-title">B2B: Pflege &amp; Wohnen</div>
+        <div class="card-body">Ambulante Pflegedienste, Sozialstationen, Krankenkassen, SAGA. Ein Vertrag = Dutzende Haushalte. Mittelfristiger Wachstumstreiber.</div>
+        <div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px;">
+          <span style="background: #eafaf1; border: 1px solid #27ae60; border-radius: 20px; padding: 3px 10px; font-size: 11px; color: #1e8449;">Skalierbar</span>
+          <span style="background: #eafaf1; border: 1px solid #27ae60; border-radius: 20px; padding: 3px 10px; font-size: 11px; color: #1e8449;">Kassenfinanziert</span>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top: 18px; background: #eaf4fb; border-radius: 12px; padding: 14px 20px; font-size: 13.5px; color: var(--primary); border-left: 4px solid var(--accent);">
+      <strong>Key Insight:</strong> Die Angehörigen zahlen, die Senioren nutzen. Marketing richtet sich an die Sorgen der Kinder — Sicherheit, Lebensqualität, Entlastung.
+    </div>
+  </div>
+
+  <!-- ── SLIDE 10: MARKETING ── -->
+  <div class="slide slide-default">
+    <span class="slide-badge">10 / 17</span>
+    <div class="slide-heading">Marketing &amp; Vertrieb</div>
+    <div class="slide-sub">Zwei Phasen — lokal starten, dann skalieren</div>
+    <div class="cards cards-2" style="flex: 1;">
+      <div class="card" style="border-color: var(--accent);">
+        <div style="font-size: 13px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;">Phase 1 — Monate 1–6: Hamburg</div>
+        <div class="scenario-text" style="font-size: 13px; line-height: 1.7;">
+          🏥 <strong>Hausärzte, Apotheken, Sanitätshäuser</strong> — direkte Kanäle zu Senioren<br>
+          📰 <strong>Flyer</strong> in Stadtteilen mit hohem Seniorenanteil (Altona, Rahlstedt, Harburg)<br>
+          📱 <strong>Facebook-Gruppen</strong> für Angehörige, Instagram Video-Demos<br>
+          📰 <strong>Hamburger Abendblatt</strong> — lokale Startups sind presseinteressant<br>
+          🆓 <strong>3–5 kostenlose Pilotinstallationen</strong> → Bewertungen &amp; Mundpropaganda
+        </div>
+      </div>
+      <div class="card" style="border-color: var(--green);">
+        <div style="font-size: 13px; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;">Phase 2 — Monate 6–18: Skalierung</div>
+        <div class="scenario-text" style="font-size: 13px; line-height: 1.7;">
+          🤝 <strong>2–3 Pflegedienstverträge</strong> in Hamburg<br>
+          🏦 <strong>Krankenkassen</strong> BARMER, DAK, TK — Pflegehilfsmittel-Bezuschussung<br>
+          🏘️ <strong>SAGA</strong> (größter Hamburger Vermieter) — Serieninstallationen<br>
+          🔍 <strong>Google Ads</strong>: „Sicherheit für Senioren Hamburg"<br>
+          🎬 <strong>YouTube</strong>: Kurzvideos die Problem und Lösung zeigen<br>
+          🌐 <strong>SEO-optimierte Website</strong> mit Fokus auf Sicherheit &amp; Eigenständigkeit
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 11: PRODUKTION ── -->
+  <div class="slide slide-default">
+    <span class="slide-badge">11 / 17</span>
+    <div class="slide-heading">Produktion &amp; Technik</div>
+    <div class="slide-sub">Als Maschinenbauingenieur: vom Prototyp zur Kleinserie</div>
+    <div class="cards cards-4" style="flex: 1;">
+      <div class="card" style="border-color: var(--accent);">
+        <div class="card-icon">🔧</div>
+        <div class="card-title">Entwicklung<br><small style="font-weight: normal; color: var(--muted);">Monate 1–4</small></div>
+        <div class="card-body">ESP32/Arduino-Basis, KiCad PCB-Design, 3D-Druck-Gehäuse, Firmware-Entwicklung. Ggf. Freelancer für App/Cloud.</div>
+      </div>
+      <div class="card" style="border-color: var(--highlight);">
+        <div class="card-icon">✅</div>
+        <div class="card-title">CE-Zertifizierung<br><small style="font-weight: normal; color: var(--muted);">kritisch!</small></div>
+        <div class="card-body">EN 60730, EN 62368. TÜV / DEKRA Hamburg. Budget: <strong>3.000–8.000 €</strong>. Früh starten. MDR prüfen bei Medizinprodukten.</div>
+      </div>
+      <div class="card" style="border-color: var(--green);">
+        <div class="card-icon">🏭</div>
+        <div class="card-title">Kleinserie-Fertigung</div>
+        <div class="card-body">PCBs: Würth Elektronik oder EU-Hersteller. Bestückung: manuell → Dienstleister. Gehäuse: lokaler Kunststoff-Verarbeiter.</div>
+      </div>
+      <div class="card" style="border-color: var(--muted);">
+        <div class="card-icon">🏢</div>
+        <div class="card-title">Werkstatt Hamburg</div>
+        <div class="card-body">50–80 m² Gewerbefläche. <strong>~700 €/Monat.</strong> Montage, QC, Lager. Kooperation mit Elektriker-Betrieb für Installation.</div>
+      </div>
+    </div>
+    <div style="margin-top: 16px; background: #fef9e7; border-radius: 12px; padding: 14px 20px; font-size: 13.5px; color: #7d6608; border-left: 4px solid var(--highlight);">
+      <strong>⚡ Wichtig:</strong> Geräte möglichst als Steckdosen-Adapter designen (kein Eingriff ins Stromnetz) → Installation ohne Elektriker-Meistertitel möglich.
+    </div>
+  </div>
+
+  <!-- ── SLIDE 12: KOSTEN ── -->
+  <div class="slide slide-default">
+    <span class="slide-badge">12 / 17</span>
+    <div class="slide-heading">Startkosten &amp; laufende Kosten</div>
+    <div class="slide-sub">Konservative Kalkulation — Startkapital ca. 30.000 €</div>
+    <div class="cards cards-2" style="flex: 1; align-items: start;">
+      <div>
+        <div style="font-size: 14px; font-weight: 700; color: var(--primary); margin-bottom: 12px; padding-left: 4px;">📋 Einmalige Startkosten</div>
+        <table>
+          <thead><tr><th>Position</th><th>Kosten</th></tr></thead>
+          <tbody>
+            <tr><td>Unternehmensgründung (UG, Notar)</td><td class="td-accent">~800 €</td></tr>
+            <tr><td>Website &amp; Branding</td><td class="td-accent">~1.500 €</td></tr>
+            <tr><td>Prototypen &amp; Bauteile</td><td class="td-accent">~5.000 €</td></tr>
+            <tr><td>CE-Zertifizierung</td><td class="td-accent">~5.000 €</td></tr>
+            <tr><td>Werkzeug &amp; Messgeräte</td><td class="td-accent">~3.000 €</td></tr>
+            <tr><td>Marketing (Flyer, Anzeigen)</td><td class="td-accent">~2.000 €</td></tr>
+            <tr><td>Versicherungen (1. Jahr)</td><td class="td-accent">~1.500 €</td></tr>
+            <tr><td>Puffer</td><td class="td-accent">~5.000 €</td></tr>
+            <tr><td><strong>Gesamt</strong></td><td class="td-bold">~24.000 €</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div style="font-size: 14px; font-weight: 700; color: var(--primary); margin-bottom: 12px; padding-left: 4px;">🔄 Laufende Kosten / Monat</div>
+        <table>
+          <thead><tr><th>Position</th><th>Kosten</th></tr></thead>
+          <tbody>
+            <tr><td>Werkstatt-Miete</td><td class="td-accent">~700 €</td></tr>
+            <tr><td>Bauteile &amp; Material</td><td class="td-accent">~1.000 €</td></tr>
+            <tr><td>Marketing</td><td class="td-accent">~500 €</td></tr>
+            <tr><td>Software / Cloud</td><td class="td-accent">~100 €</td></tr>
+            <tr><td>Versicherungen</td><td class="td-accent">~130 €</td></tr>
+            <tr><td><strong>Gesamt fix</strong></td><td class="td-bold">~2.430 €</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top: 16px; background: #eafaf1; border-radius: 10px; padding: 12px 16px; font-size: 13px; color: #1e8449; border-left: 3px solid var(--green);">
+          <strong>Break-even:</strong> voraussichtlich nach 8–10 Monaten bei ~1.500 € Hardware + Installation pro Haushalt + 25 €/Mo Abo.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 13: UMSATZPLAN ── -->
+  <div class="slide slide-dark">
+    <span class="slide-badge">13 / 17</span>
+    <div class="slide-heading">Umsatzplanung</div>
+    <div class="slide-sub">Konservatives Wachstumsszenario</div>
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 20px;">
+      <table class="table-dark" style="flex: none;">
+        <thead>
+          <tr>
+            <th>Zeitraum</th>
+            <th>Haushalte</th>
+            <th>Hardware + Installation</th>
+            <th>Abo-Umsatz</th>
+            <th>Gesamt</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-bold">Monate 1–6</td>
+            <td>15</td>
+            <td>~22.500 €</td>
+            <td>~3.500 €</td>
+            <td class="td-green">~26.000 €</td>
+          </tr>
+          <tr>
+            <td class="td-bold">Monate 7–12</td>
+            <td>35</td>
+            <td>~52.500 €</td>
+            <td>~10.000 €</td>
+            <td class="td-green">~62.500 €</td>
+          </tr>
+          <tr>
+            <td class="td-bold">Jahr 2</td>
+            <td>100+</td>
+            <td>~150.000 €</td>
+            <td>~35.000 €</td>
+            <td class="td-green">~185.000 €</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="cards cards-3">
+        <div class="card-dark" style="align-items: center; text-align: center;">
+          <div style="font-size: 38px; font-weight: 900; color: var(--light-accent);">1.500 €</div>
+          <div style="font-size: 13px; color: rgba(255,255,255,0.7);">Paketpreis Hardware + Installation</div>
+        </div>
+        <div class="card-dark" style="align-items: center; text-align: center; border-color: var(--highlight);">
+          <div style="font-size: 38px; font-weight: 900; color: var(--highlight);">25 €/Mo</div>
+          <div style="font-size: 13px; color: rgba(255,255,255,0.7);">Abo pro Haushalt (planbare Einnahmen)</div>
+        </div>
+        <div class="card-dark" style="align-items: center; text-align: center; border-color: var(--green);">
+          <div style="font-size: 38px; font-weight: 900; color: var(--green);">8–10 Mo</div>
+          <div style="font-size: 13px; color: rgba(255,255,255,0.7);">Break-even-Zeitpunkt (erwartet)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 14: MEILENSTEINE ── -->
+  <div class="slide slide-default">
+    <span class="slide-badge">14 / 17</span>
+    <div class="slide-heading">Zeitplan &amp; Meilensteine</div>
+    <div class="slide-sub">Vom Prototyp zum skalierbaren Geschäft</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-label">Monate 1–2</div>
+        <div class="tl-content">Unternehmen gründen (UG) · Werkstatt einrichten · Erste Prototypen bauen · Website live · Elektriker-Kooperation vereinbaren</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-label">Monate 3–4</div>
+        <div class="tl-content">5 kostenlose Pilotinstallationen (Bekannte/Familie) · Feedback sammeln · Produkte verbessern · CE-Prozess starten</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-label">Monate 5–6</div>
+        <div class="tl-content">Marketing starten · 10 zahlende Kunden · CE-Zertifizierung abschließen · Pressearbeit (Hamburger Abendblatt)</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-label">Monate 7–12</div>
+        <div class="tl-content">2–3 Pflegedienstpartnerschaften · 50 Haushalte gesamt · Erste Mitarbeiterin oder Freelancer für Installationen</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-label">Jahr 2</div>
+        <div class="tl-content">Expansion Hamburg-weit · Förderantrag (EXIST, Hamburg Invest) · Weiteres Personal · Produktlinie erweitern · 100+ Haushalte</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 15: FÖRDERUNG ── -->
+  <div class="slide slide-default">
+    <span class="slide-badge">15 / 17</span>
+    <div class="slide-heading">Fördermöglichkeiten</div>
+    <div class="slide-sub">Öffentliche Unterstützung — unbedingt prüfen</div>
+    <div class="funding-grid">
+      <div class="funding-card">
+        <div class="funding-icon">🏦</div>
+        <div>
+          <div class="funding-title">IFB Hamburg</div>
+          <div class="funding-desc">Hamburgische Investitions- und Förderbank — Gründerkredite und Zuschüsse für Hamburger Startups. Kostenlose Erstberatung.</div>
+        </div>
+      </div>
+      <div class="funding-card">
+        <div class="funding-icon">🎓</div>
+        <div>
+          <div class="funding-title">EXIST-Gründerstipendium</div>
+          <div class="funding-desc">Bundesförderprogramm über Hochschulen (TUHH, HAW Hamburg). Bis zu 3.000 €/Monat Lebensunterhalt + Sachkosten.</div>
+        </div>
+      </div>
+      <div class="funding-card">
+        <div class="funding-icon">🏙️</div>
+        <div>
+          <div class="funding-title">Hamburg Kreativ Gesellschaft</div>
+          <div class="funding-desc">Förderung für innovative Produktentwicklung. Netzwerk und Mentoring in Hamburg.</div>
+        </div>
+      </div>
+      <div class="funding-card">
+        <div class="funding-icon">🇩🇪</div>
+        <div>
+          <div class="funding-title">KfW-Startgeld</div>
+          <div class="funding-desc">Bundesweites zinsgünstiges Darlehen bis 125.000 € für Gründer. Niedrige Hürden für Einzelpersonen.</div>
+        </div>
+      </div>
+      <div class="funding-card" style="border-color: var(--highlight); grid-column: span 2;">
+        <div class="funding-icon">💳</div>
+        <div>
+          <div class="funding-title">§40 SGB XI — Pflegehilfsmittel-Erstattung</div>
+          <div class="funding-desc">Pflegekassen übernehmen bis zu 40 €/Monat für technische Pflegehilfsmittel. Wenn Produkte dort gelistet sind, zahlt die Kasse mit — enormer Wettbewerbsvorteil und Vertriebshebel.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 16: RISIKEN ── -->
+  <div class="slide slide-default">
+    <span class="slide-badge">16 / 17</span>
+    <div class="slide-heading">Risiken &amp; Gegenmaßnahmen</div>
+    <div class="slide-sub">Wir kennen die Risiken — und haben Antworten</div>
+    <div class="risk-table">
+      <div class="risk-row">
+        <div class="risk-item">
+          <div class="risk-label red">⚠️ Risiko</div>
+          Produkthaftung bei Fehlfunktion (z.B. Herd schaltet nicht ab)
+        </div>
+        <div class="risk-item">
+          <div class="risk-label green">✅ Gegenmaßnahme</div>
+          Fail-Safe-Design (im Zweifel immer abschalten), Produkthaftpflicht­versicherung, klare AGB
+        </div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-item">
+          <div class="risk-label red">⚠️ Risiko</div>
+          CE-Zertifizierung dauert länger als geplant
+        </div>
+        <div class="risk-item">
+          <div class="risk-label green">✅ Gegenmaßnahme</div>
+          Früh beginnen (Monat 3), Budget einplanen, direkt mit TÜV/DEKRA Hamburg sprechen
+        </div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-item">
+          <div class="risk-label red">⚠️ Risiko</div>
+          Kunden können sich die Kosten nicht leisten
+        </div>
+        <div class="risk-item">
+          <div class="risk-label green">✅ Gegenmaßnahme</div>
+          Ratenmodell, Kassenerstattung (§40 SGB XI), günstigere Einsteigerpakete ab 249 €
+        </div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-item">
+          <div class="risk-label red">⚠️ Risiko</div>
+          Elektriker-Kooperation fällt weg
+        </div>
+        <div class="risk-item">
+          <div class="risk-label green">✅ Gegenmaßnahme</div>
+          Geräte als Steckdosen-Adapter designen — kein Eingriff ins Stromnetz, kein Meistertitel nötig
+        </div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-item">
+          <div class="risk-label red">⚠️ Risiko</div>
+          Datenschutz (Bewegungsdaten in Privatwohnungen)
+        </div>
+        <div class="risk-item">
+          <div class="risk-label green">✅ Gegenmaßnahme</div>
+          Lokale Datenspeicherung (kein Cloud-Zwang) als Verkaufsargument. DSGVO-Konzept von Beginn an.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 17: NEXT STEPS / CTA ── -->
+  <div class="slide slide-dark">
+    <span class="slide-badge">17 / 17</span>
+    <div class="slide-heading">Nächste Schritte</div>
+    <div class="slide-sub">Direkt umsetzbar — ab morgen</div>
+    <div class="steps" style="margin-bottom: 20px;">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-text"><strong>3 Prototypen bauen</strong> — Herd-Abschaltautomatik, Nachtlicht-System, Bewegungsalarm. Bei Bekannten kostenlos installieren &amp; Feedback sammeln.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-text"><strong>Elektriker-Partner suchen</strong> — strategischer Partner für Installationen. Entweder Kooperation oder Anstellung. Erster kritischer Schritt.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-text"><strong>IFB Hamburg anrufen</strong> — kostenlose Erstberatung für Gründer. Klären welche Förderung konkret möglich ist.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-text"><strong>UG gründen &amp; Website starten</strong> — rechtliche Basis schaffen, erste Online-Präsenz. Parallel CE-Prozess starten.</div>
+      </div>
+    </div>
+    <div class="cta-item" style="background: rgba(255,255,255,0.08); border-radius: 14px; padding: 16px 24px; justify-content: center; font-size: 17px; color: rgba(255,255,255,0.9); border: 1px solid rgba(255,255,255,0.15);">
+      <span>🏠</span> <strong>SmartCare Home</strong> — Sicher zuhause. Selbstständig leben.
+    </div>
+  </div>
+
+</div><!-- end presentation -->
+
+<!-- Navigation -->
+<div class="nav">
+  <button id="prevBtn" onclick="changeSlide(-1)" disabled="">◀</button>
+  <span class="nav-counter" id="counter">1 / 17</span>
+  <button id="nextBtn" onclick="changeSlide(1)">▶</button>
+</div>
+
+<script>
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  const counter = document.getElementById('counter');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const progress = document.getElementById('progress');
+
+  function changeSlide(dir) {
+    slides[current].classList.remove('active');
+    current = Math.max(0, Math.min(total - 1, current + dir));
+    slides[current].classList.add('active');
+    counter.textContent = `${current + 1} / ${total}`;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+    progress.style.width = `${((current + 1) / total) * 100}%`;
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') changeSlide(1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') changeSlide(-1);
+  });
+
+  // Init progress
+  progress.style.width = `${(1 / total) * 100}%`;
+</script>
+
+
+</body></html>
